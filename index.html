@@ -6,7 +6,7 @@
 <title>πball · fees buy it, π picks who gets it</title>
 <meta name="description" content="Fees buy πball and drop the smallest possible piece into as many random wallets as they can. π picks the wallets.">
 <link rel="canonical" href="https://piball.xyz/">
-<meta property="og:title" content="πball"><meta property="og:description" content="Fees buy πball and drop the smallest possible piece into as many random wallets as they can. π picks the wallets."><meta property="og:url" content="https://piball.xyz/"><meta property="og:image" content="https://piball.xyz/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="πball"><meta property="og:description" content="Fees buy πball and drop the smallest possible piece into as many random wallets as they can. π picks the wallets."><meta property="og:url" content="https://piball.xyz/"><meta property="og:image" content="https://piball.xyz/og.png"><meta name="twitter:site" content="@piballxyz"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%230b0b0c'/><text x='32' y='46' font-family='Georgia,serif' font-size='46' text-anchor='middle' fill='%23fff'>π</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,10 @@ body{font:400 17px/1.55 var(--sans);color:var(--k);background:#fff;overflow-x:hi
 a{color:inherit}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--k);outline-offset:3px}
 header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.links{display:flex;align-items:center;gap:8px}
+.x{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--l);border-radius:50%}
+.x:hover{border-color:var(--k)}
+.x svg{width:16px;height:16px;fill:currentColor}
 .logo{font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none}
 .ca{background:none;border:0;padding:8px 0;color:var(--g);font-size:15px;cursor:pointer}
 .ca:disabled{cursor:default}
@@ -90,7 +94,10 @@ footer{border-top:1px solid var(--l);padding:28px 0 48px;color:var(--g);font-siz
 <div class="wrap">
 <header>
   <a class="logo" href="#"><i>π</i>ball</a>
-  <button class="ca" id="ca" disabled>CA: soon</button>
+  <div class="links">
+    <button class="ca" id="ca" disabled>CA: soon</button>
+    <a class="x" href="https://x.com/piballxyz" target="_blank" rel="noopener" aria-label="πball on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  </div>
 </header>
 
 <main>
