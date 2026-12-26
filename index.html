@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>πball · fees buy it, π picks who gets it</title>
+<meta name="description" content="Fees buy πball and drop the smallest possible piece into as many random wallets as they can. π picks the wallets.">
+<link rel="canonical" href="https://piball.xyz/">
+<meta property="og:title" content="πball"><meta property="og:description" content="Fees buy πball and drop the smallest possible piece into as many random wallets as they can. π picks the wallets."><meta property="og:url" content="https://piball.xyz/"><meta property="og:image" content="https://piball.xyz/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%230b0b0c'/><text x='32' y='46' font-family='Georgia,serif' font-size='46' text-anchor='middle' fill='%23fff'>π</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=STIX+Two+Text:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0b0b0c;--g:#6b6b70;--l:#e6e6e8;--red:#e5342a;--sans:'Geist',system-ui,sans-serif;--math:'STIX Two Text',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 var(--sans);color:var(--k);background:#fff;overflow-x:hidden}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.ca{background:none;border:0;padding:8px 0;color:var(--g);font-size:15px;cursor:pointer}
+.ca:disabled{cursor:default}
+.ca:not(:disabled):hover{color:var(--k)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 56px;flex-wrap:wrap;padding:26px 0 8px}
+h1{font-size:clamp(40px,5.2vw,68px);line-height:1.02;letter-spacing:-.048em;font-weight:600}
+h1 i,h2 i,.logo i{font:500 1.08em/.8 var(--math);letter-spacing:0}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.lead{color:var(--g);font-size:18px;max-width:23em}
+.btn{background:var(--k);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap;display:inline-block}
+.btn:hover{background:#333}
+.top .btn{margin-top:18px}
+
+.machine{display:grid;grid-template-columns:270px 1fr 330px;gap:36px;align-items:center;position:relative;padding-bottom:20px}
+.steps{list-style:none;padding:0}
+.steps li{padding:15px 0;border-top:1px solid var(--l);color:#a4a4aa;transition:color .25s}
+.steps li:last-child{border-bottom:1px solid var(--l)}
+.steps li.on{color:var(--k)}
+.steps b{display:block;font-weight:500;font-size:18px;letter-spacing:-.015em}
+.steps span{display:block;font-size:15px;min-height:1.55em;font-variant-numeric:tabular-nums}
+.steps em{font-style:normal;color:inherit}
+.steps li.on em{color:var(--red);font-weight:600}
+#ball{display:block;width:100%;max-width:480px;margin-inline:auto;aspect-ratio:1;touch-action:pan-y;cursor:grab}
+#ball:active{cursor:grabbing}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.grid span{aspect-ratio:1;border-radius:50%;background:#ececee;transition:background .5s}
+.grid .got{background:var(--k)}
+.grid .now{background:var(--red);transition:none}
+.count{font-size:30px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-bottom:14px;line-height:1.1}
+.count span{display:block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--g);margin-top:4px}
+.cap{font-size:14px;color:var(--g);margin-top:14px}
+.sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.model{text-align:center;color:var(--g);font-size:14px;padding-bottom:56px}
+
+section{padding:88px 0;border-top:1px solid var(--l)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.two>*{min-width:0}
+.two p{color:var(--g);font-size:18px;max-width:31em}
+.two p+p{margin-top:14px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}
+dt{font-weight:600;font-size:18px;letter-spacing:-.015em;margin-bottom:4px}
+dd{margin:0;color:var(--g)}
+.fine{margin-top:40px;color:var(--g);max-width:42em}
+.grow{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.grow>*{min-width:0}
+.eq{font:500 clamp(56px,8.4vw,112px)/1 var(--math);letter-spacing:-.02em;white-space:nowrap}
+.grow label{display:flex;justify-content:space-between;font-weight:500}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:30px;margin:6px 0 18px;background:linear-gradient(#cfcfd3,#cfcfd3) center/100% 1px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--k)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--k)}
+.read{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin:0}
+.read dt{font-weight:400;font-size:15px;color:var(--g);letter-spacing:0;margin:0}
+.read dd{font-size:28px;font-weight:600;letter-spacing:-.035em;color:var(--k);font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--l);padding:28px 0 48px;color:var(--g);font-size:14px}
+@media(max-width:1020px){.machine{grid-template-columns:1fr 1fr}#ball{grid-column:1/-1;grid-row:1;max-width:400px}.steps{align-self:start}}
+@media(max-width:680px){
+  .read{gap:10px}.read dt{font-size:13px;white-space:nowrap}.read dd{font-size:22px;white-space:nowrap}
+  .machine,.two,.grow,dl:not(.read){grid-template-columns:1fr;gap:28px}#ball{max-width:330px}.top{padding-top:14px}h1{font-size:min(9.2vw,48px)}
+  section{padding:60px 0}.steps li{padding:11px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><i>π</i>ball</a>
+  <button class="ca" id="ca" disabled>CA: soon</button>
+</header>
+
+<main>
+<div class="top">
+  <h1>Fees buy <i>π</i>ball.<br><i>π</i> picks who gets it.</h1>
+  <div>
+    <p class="lead">Every trade pays a creator fee. The fee buys πball and drops the smallest possible piece into as many random wallets as it can cover.</p>
+    <a class="btn" id="buy" href="#growth">See the growth</a>
+  </div>
+</div>
+
+<div class="machine" id="machine">
+  <ol class="steps" id="steps">
+    <li><b>People trade</b><span id="s1">Every trade pays a fee.</span></li>
+    <li><b>The fees buy πball</b><span>The coins go to the ball's wallet.</span></li>
+    <li><b>π picks random wallets</b><span id="s3">A new block picks the spot in π.</span></li>
+    <li><b>Each one gets a tiny drop</b><span id="s4">0.000001 πball per wallet</span></li>
+  </ol>
+  <canvas id="ball" role="img" aria-label="A glossy black ball covered in the digits of pi. Red digits are being read to pick wallets."></canvas>
+  <div>
+    <p class="count"><b id="hold">78</b> holders<span id="cap">Round 5: π × 5² = 78</span></p>
+    <div class="grid" id="grid" aria-hidden="true"></div>
+  </div>
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+</div>
+<p class="model">A model of how it works, not live data</p>
+
+<section id="growth">
+  <div class="grow">
+    <div class="eq" aria-label="n equals pi R squared">n = πR²</div>
+    <div>
+      <h2>Every round is bigger than the last</h2>
+      <p class="lead" style="margin:14px 0 28px">R is the round, n is how many wallets hold πball after it. A round starts when fees can pay for it.</p>
+      <label for="rnd"><span>Round</span><span id="rOut"></span></label>
+      <input type="range" id="rnd" min="1" max="200" value="50">
+      <dl class="read"><div><dt>Holders</dt><dd id="rAll"></dd></div><div><dt>New this round</dt><dd id="rNew"></dd></div><div><dt>Fees so far</dt><dd id="rSol"></dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Nobody knows who gets picked. Not even us.</h2>
+  <dl>
+    <div><dt>First, the list is locked</dt><dd>Active wallets are numbered, and the list's fingerprint goes on Solana. It can't be changed after that.</dd></div>
+    <div><dt>Then a new block arrives</dt><dd>It didn't exist when the list was locked. Its hash points to random places in the first 100,000 digits of π.</dd></div>
+    <div><dt>The digits pick the wallets</dt><dd>Twelve digits per pick. Run the same steps yourself and you get the same wallets.</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Who can get a drop</h2>
+  <dl>
+    <div><dt>Active traders</dt><dd>Wallets that really trade on pump.fun. Obvious bots are filtered out.</dd></div>
+    <div><dt>Not holding yet</dt><dd>If a picked wallet already has πball, the next pick takes its place.</dd></div>
+    <div><dt>Once per wallet</dt><dd>One drop, ever. No sign-up and nothing to claim.</dd></div>
+  </dl>
+  <p class="fine">Most new holders here got a drop, they didn't buy. It's a mechanism, not a promise: wallets can sell, and fees only exist while people trade.</p>
+</section>
+</main>
+<footer>πball is a memecoin. No promise of profit. A drop is not an endorsement by the wallet that got it.</footer>
+</div>
+
+<script>
+// ---- fill in at launch: the contract address turns on the CA button and the buy button
+const CA = '';
+
+const $ = id => document.getElementById(id), fmt = n => n.toLocaleString('en-US'), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches, N = 620, TAU = Math.PI * 2;
+
+if (CA) {
+  $('ca').disabled = false; $('ca').textContent = 'CA: ' + CA.slice(0, 4) + '…' + CA.slice(-4); $('ca').title = 'Copy contract address';
+  $('ca').onclick = async () => { await navigator.clipboard.writeText(CA); const t = $('ca').textContent; $('ca').textContent = 'Copied'; setTimeout(() => $('ca').textContent = t, 1200); };
+  $('buy').textContent = 'Buy on pump.fun'; $('buy').href = 'https://pump.fun/coin/' + CA;
+}
+
+// ---- π itself, computed here with Machin's formula: π = 16·arctan(1/5) − 4·arctan(1/239)
+function piDigits(count) {
+  const one = 10n ** BigInt(count + 10);
+  const atan = x => { const x2 = x * x; let t = one / x, s = t, k = 3n, sign = -1n; while (t) { t /= x2; s += sign * (t / k); k += 2n; sign = -sign; } return s; };
+  return (16n * atan(5n) - 4n * atan(239n)).toString().slice(0, count);
+}
+const PI = piDigits(1000);
+
+// ---- the ball: one quad, everything else happens in the fragment shader.
+// Digits run along a spiral from pole to pole. For every pixel the shader finds the nearest digit and reads its glyph.
+const cv = $('ball'), gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false }), ROW = 1.32;
+const CAP = 14, M = N + 2 * CAP;         // the spiral is too tight at the poles, so both stay blank
+const K = TAU / Math.sqrt(4 * Math.PI * ROW / M);
+const polar = i => Math.acos(1 - 2 * (i + CAP + .5) / M), angle = i => K * (polar(i) - Math.PI / 2);
+let spin = 0, tilt = .25, vs = 0, vt = 0, pick = -1, lit = 0, focus = 40, size = .5, grown = .5, drag = null, visible = true, last = 0, dpr = clamp(devicePixelRatio || 1, 1.5, 2), U = {};
+const FS = `#version 300 es
+precision highp float;
+uniform vec2 res; uniform float spin, tilt, pick, lit, size; uniform sampler2D glyphs, digits; out vec4 o;
+const float PI=3.14159265359, N=${M}.0, CAP=${CAP}.0, K=${K.toFixed(8)}, H=${Math.sqrt(4 * Math.PI * ROW / M).toFixed(8)};
+float dig(float i){ return floor(texelFetch(digits, ivec2(int(i-CAP),0),0).r*255.+.5); }
+vec2 off(float i, float th, float ph){            // from digit i to this point: east, south, in glyph sizes
+  float ti=acos(1.-2.*(i+.5)/N), d=ph-K*(ti-PI*.5); d-=2.*PI*floor(d/(2.*PI)+.5);
+  return vec2(d*sin(ti), th-ti)/(H*.84);
+}
+vec3 pos(float i){ float t=acos(1.-2.*(i+.5)/N), f=K*(t-PI*.5); return vec3(sin(t)*sin(f),cos(t),sin(t)*cos(f)); }
+void main(){
+  float S=res.x*.44*size;                          // the ball grows from the floor up
+  vec2 q=(gl_FragCoord.xy-vec2(res.x*.5,res.y*.085+S))/S;
+  float r=length(q), px=1./S;
+  vec2 f=vec2(q.x,(q.y+1.0)*9.);                   // contact shadow on the floor
+  float sh=.34*exp(-dot(f,f)*2.6)+.4*exp(-dot(f*vec2(2.6,2.2),f*vec2(2.6,2.2)));
+  vec4 bg=vec4(0,0,0,sh*smoothstep(1.,.6,abs(q.x)));
+  if(r>1.+px){ o=bg; return; }
+  vec3 n=vec3(q, sqrt(max(0.,1.-r*r)));
+  float ct=cos(tilt), st=sin(tilt);
+  vec3 p=vec3(n.x, n.y*ct+n.z*st, -n.y*st+n.z*ct);  // undo the tilt, then the spin
+  float th=acos(clamp(p.y,-1.,1.)), ph=atan(p.x,p.z)-spin;
+  float m=floor((K*(th-PI*.5)-ph)/(2.*PI)+.5), tc=(ph+2.*PI*m)/K+PI*.5;
+  float i=clamp(floor(N*(1.-cos(clamp(tc,0.,PI)))*.5),0.,N-1.);
+  vec3 c=mix(vec3(.018),vec3(.085),pow(max(0.,dot(n,normalize(vec3(-.45,.6,.66)))),2.));
+  float ink=.42+.58*max(0.,dot(n,normalize(vec3(-.25,.35,.9)))), g=0.;
+  vec2 u=off(i,th,ph)+.5; float pk=pick+CAP; bool mine=(i==pk||i==pk+1.);
+  float lod=log2(128.*px/(H*.84)/max(.35,sqrt(n.z)));
+  if(i>=CAP&&i<N-CAP&&all(greaterThan(u,vec2(.02)))&&all(lessThan(u,vec2(.98)))) g=textureLod(glyphs, vec2((dig(i)+u.x)/16.,u.y),max(0.,lod)).r;
+  if(pick>=0.&&lit>0.){                             // the two chosen digits sit on a red pill
+    vec3 P=vec3(sin(th)*sin(ph),cos(th),sin(th)*cos(ph)), a=pos(pk), e=pos(pk+1.)-a; float t=clamp(dot(P-a,e)/dot(e,e),0.,1.);
+    float s=length(P-a-e*t)/(H*.84)-.58*lit, w=px/(H*.84)/max(.3,n.z);
+    c=mix(c,vec3(.9,.17,.13),smoothstep(w,-w,s)); if(s<0.) { ink=1.; if(!mine) g=0.; }
+  }
+  c=mix(c,vec3(.97)*ink,g*smoothstep(.02,.2,n.z));
+  vec3 v=reflect(vec3(0,0,-1),n);                   // a square studio light and the white room at the edge
+  vec2 k=vec2(dot(v,normalize(vec3(.8,.1,.35))),dot(v,normalize(vec3(-.15,.72,-.2))))-vec2(-.52,.62);
+  float box=smoothstep(.2,.06,abs(k.x))*smoothstep(.17,.05,abs(k.y))*step(0.,v.z+.35);
+  c+=box*.34; c+=vec3(.5)*pow(1.-n.z,4.5)*(.35+.65*smoothstep(.5,-1.,n.y));
+  float al=smoothstep(1.+px,1.-px,r); o=mix(bg,vec4(c,1.),al);
+}`;
+function setup() {
+  if (!gl) return false;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+  for (const u of ['res', 'spin', 'tilt', 'pick', 'lit', 'size', 'glyphs', 'digits']) U[u] = gl.getUniformLocation(pr, u);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, N, 1, 0, gl.RED, gl.UNSIGNED_BYTE, Uint8Array.from(PI.slice(0, N), Number));
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U.glyphs, 0); gl.uniform1i(U.digits, 1);
+  return true;
+}
+function paintGlyphs() {                 // the ten digits, drawn once
+  const a = document.createElement('canvas'); a.width = 2048; a.height = 128; const x = a.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, 2048, 128); x.fillStyle = '#fff'; x.font = '500 122px Geist,system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (let i = 0; i < 10; i++) x.fillText(i, i * 128 + 64, 69);
+  gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, a); gl.generateMipmap(gl.TEXTURE_2D);
+}
+function draw() {
+  const w = Math.round(cv.clientWidth * dpr);
+  if (cv.width !== w) { cv.width = cv.height = w; gl.viewport(0, 0, w, w); }
+  gl.uniform2f(U.res, w, w); gl.uniform1f(U.spin, spin % TAU); gl.uniform1f(U.tilt, tilt); gl.uniform1f(U.pick, pick); gl.uniform1f(U.lit, lit); gl.uniform1f(U.size, size);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+const near = a => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; };
+const aim = () => [spin + near(-angle(focus + .5) - spin), clamp(Math.PI / 2 - polar(focus + .5), -.85, .85)];
+let slow = 0, shots = [];
+function frame(t) {
+  const gap = t - last, dt = Math.min(.04, gap / 1000 || 0); last = t;
+  if (visible) {
+    if (gap > 24 && gap < 200) { if (++slow > 40 && dpr > 1) { dpr = Math.max(1, dpr - .5); slow = 0; } } else slow = Math.max(0, slow - .25); // weak GPU: fewer pixels
+    if (!drag) { const [s, a] = aim(); vs += ((s - spin) * 26 - vs * 9) * dt; vt += ((a - tilt) * 26 - vt * 9) * dt; spin += vs * dt; tilt += vt * dt; }
+    lit += ((pick >= 0 ? 1 : 0) - lit) * Math.min(1, dt * 12);
+    size += (grown - size) * Math.min(1, dt * 2.6);
+    draw(); if (shots.length) shoot(t);
+  }
+  requestAnimationFrame(frame);
+}
+const ok = setup();
+if (ok) {
+  paintGlyphs(); [spin, tilt] = aim();
+  document.fonts.load('500 122px Geist').then(() => { paintGlyphs(); if (still) draw(); });
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(cv);
+  if (still) { draw(); addEventListener('resize', draw); } else requestAnimationFrame(frame);
+}
+cv.onpointerdown = e => { drag = [e.clientX, e.clientY]; vs = vt = 0; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => { if (!drag) return; const k = 2.4 / cv.clientWidth; spin += (e.clientX - drag[0]) * k; tilt = clamp(tilt + (e.clientY - drag[1]) * k, -1.3, 1.3); drag = [e.clientX, e.clientY]; if (still && ok) draw(); };
+cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+
+// ---- the machine: fees → buy → π picks → a volley of tiny drops. Round R ends at floor(π·R²) holders
+const holders = r => Math.floor(Math.PI * r * r), START = 5, END = 10, CELLS = 400;
+const grid = $('grid'), li = [...$('steps').children], sky = $('sky'), sx = sky.getContext('2d'), wait = ms => new Promise(r => setTimeout(r, ms));
+grid.innerHTML = '<span></span>'.repeat(CELLS);
+const cells = [...grid.children], on = i => li.forEach((e, j) => e.classList.toggle('on', i === j));
+const ready = async () => { while (!visible || document.hidden) await wait(300); };
+let free = [], given = 0;
+// the same rule as the real draw: a random spot in π, twelve digits, modulo the wallets still without a drop
+const spot = () => crypto.getRandomValues(new Uint32Array(1))[0] % (N - 12);
+const take = () => { const k = Number(PI.slice(...(p => [p, p + 12])(spot()))) % free.length, c = free[k]; free[k] = free.at(-1); free.pop(); return c; };
+const show = r => { $('hold').textContent = fmt(given); $('cap').textContent = `Round ${r}: π × ${r}² = ${holders(r)}`; };
+function reset() { free = [...cells]; cells.forEach(c => c.className = ''); given = holders(START); for (let i = 0; i < given; i++) take().className = 'got'; grown = START / END; show(START); }
+function volley(list) {
+  const m = $('machine').getBoundingClientRect(), a = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  sky.width = m.width * d; sky.height = m.height * d; sx.setTransform(d, 0, 0, d, 0, 0);
+  const x0 = a.left + a.width / 2 - m.left, y0 = a.top + a.height * (.915 - .44 * size) - m.top, now = performance.now();
+  shots = list.map((cell, i) => { const b = cell.getBoundingClientRect(); return { cell, x0, y0, x1: b.left + b.width / 2 - m.left, y1: b.top + b.height / 2 - m.top, r: b.width / 2, t: now + i * 1100 / list.length, up: 30 + Math.random() * 70 }; });
+  return new Promise(ok => shots.done = ok);
+}
+function shoot(t) {
+  const ok = shots.done; sx.clearRect(0, 0, sky.width, sky.height); sx.fillStyle = '#e5342a'; sx.beginPath();
+  shots = shots.filter(s => {
+    const k = (t - s.t) / 760; if (k < 0) return true;
+    if (k >= 1) { s.cell.className = 'now'; given++; $('hold').textContent = fmt(given); setTimeout(() => { if (s.cell.className === 'now') s.cell.className = 'got'; }, 700); return false; }
+    const e = k * k * (3 - 2 * k), x = s.x0 + (s.x1 - s.x0) * e, y = s.y0 + (s.y1 - s.y0) * e - Math.sin(Math.PI * k) * s.up, r = s.r * (1.5 - .5 * k);
+    sx.moveTo(x + r, y); sx.arc(x, y, r, 0, TAU); return true;
+  });
+  sx.fill(); shots.done = ok; if (!shots.length) { sx.clearRect(0, 0, sky.width, sky.height); ok(); }
+}
+async function run() {
+  for (;;) {
+    reset(); await wait(500);
+    for (let r = START + 1; r <= END; r++) {
+      const size = holders(r) - holders(r - 1);
+      await ready(); on(0); $('s1').textContent = `Fees now cover ${size} more wallets.`; await wait(1000);
+      on(1); await wait(900);
+      on(2);
+      for (let i = 0; i < 3; i++) { focus = pick = spot(); $('s3').innerHTML = `Digit ${pick + 1}: <em>${PI.slice(pick, pick + 2)}</em>${PI.slice(pick + 2, pick + 12)}`; await wait(850); }
+      await ready(); on(3); pick = -1; $('s4').innerHTML = `<em>+${size} wallets</em>, 0.000001 πball each`;
+      grown = r / END; await volley(Array.from({ length: size }, take)); show(r); await wait(900);
+    }
+    await wait(2600);
+  }
+}
+reset();
+if (!ok || still) { li.forEach(e => e.classList.add('on')); size = grown; if (ok) draw(); } else run();
+
+// ---- the growth calculator. 0.00077 SOL per wallet: Solana's deposit for a token account (read from the network) plus the network fee
+const COST = 0.00077;
+function growth() {
+  const r = +$('rnd').value, n = holders(r), sol = n * COST;
+  $('rOut').textContent = r; $('rAll').textContent = fmt(n); $('rNew').textContent = '+' + fmt(n - holders(r - 1)); $('rSol').textContent = '~' + (sol < 1 ? sol.toFixed(3) : sol.toFixed(1)) + ' SOL';
+}
+$('rnd').oninput = growth; growth();
+</script>
+</body>
+</html>
